@@ -49,9 +49,6 @@ inline float refinementTime(const LeidenResult<K, W>& a) {
   return a.refinementTime;
 }
 
-
-
-
 // PERFORM EXPERIMENT
 // ------------------
 
@@ -71,10 +68,10 @@ void runExperiment(const G& x) {
   };
   // Get community memberships on original graph (static).
   {
-    auto a0 = louvainStaticOmp(x, {repeat});
-    flog(a0, "louvainStaticOmp");
-    auto b0 = leidenStaticOmp(x, {repeat});
-    flog(b0, "leidenStaticOmp");
+    for(int i = 0; i < 21; i++){
+        auto b0 = leidenStaticOmp(x, {1});
+        flog(b0, "leidenStaticOmp");
+    }
   }
 }
 
